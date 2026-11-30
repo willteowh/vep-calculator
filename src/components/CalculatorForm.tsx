@@ -141,9 +141,7 @@ export function CalculatorForm({
                     },
                     {
                       value: "no",
-                      label: isBrowserYear2027
-                        ? "No"
-                        : "No (no IU / OBU)",
+                      label: isBrowserYear2027 ? "No" : "No (no IU / OBU)",
                     },
                   ]}
                 />

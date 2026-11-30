@@ -52,22 +52,9 @@ export function runFareScenario(id: string, name: string) {
           money(num("expected_toll_total")),
         );
         text("charge-vep").should("have.text", money(num("expected_vep_fees")));
-        const vepFees = num("expected_vep_fees");
-        for (const [key, column] of [
-          ["pre", "expected_vep_days_pre_2027"],
-          ["post", "expected_vep_days_from_2027"],
-        ] as const) {
-          const days = num(column);
-          if (vepFees > 0 && days > 0) {
-            text(`charge-vep-${key}`).should("contain.text", `${days} day(s)`);
-          } else {
-            absent(`charge-vep-${key}`);
-          }
-        }
-        text("charge-subtotal").should(
-          "have.text",
-          money(num("expected_subtotal_toll_plus_vep")),
-        );
+        absent("charge-vep-pre");
+        absent("charge-vep-post");
+        absent("charge-subtotal");
 
         // RRC and PSVP rows only exist when they apply
         const rrc = num("expected_rrc");
@@ -86,17 +73,8 @@ export function runFareScenario(id: string, name: string) {
         } else {
           text("charge-erp").should("contain.text", "Normal ERP charges apply");
         }
-        for (const [key, column] of [
-          ["pre", "expected_erp_days_pre_2027"],
-          ["post", "expected_erp_days_from_2027"],
-        ] as const) {
-          const days = Number(row[column] || 0);
-          if (flatRateShown && erpCharge > 0 && days > 0) {
-            text(`charge-erp-${key}`).should("contain.text", `${days} day(s)`);
-          } else {
-            absent(`charge-erp-${key}`);
-          }
-        }
+        absent("charge-erp-pre");
+        absent("charge-erp-post");
 
         text("grand-total").should(
           "have.text",

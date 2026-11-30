@@ -113,7 +113,7 @@ export function ChargeBreakdownTable({
                 <span data-testid="charge-vep">{fmt(result.vepFees)}</span>
               </TableCell>
             </TableRow>
-            
+
             {/* hide subtotal row */}
             {/* <TableRow sx={resultStyles.totalRow}>
               <TableCell
@@ -156,7 +156,7 @@ export function ChargeBreakdownTable({
                 <TableCell
                   sx={{ ...resultStyles.tableCell, ...resultStyles.itemCell }}
                 >
-                  PSVP Fee 
+                  PSVP Fee
                 </TableCell>
                 <TableCell
                   sx={{ ...resultStyles.tableCell, ...resultStyles.amountCell }}
