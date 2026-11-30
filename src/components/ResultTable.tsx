@@ -82,9 +82,7 @@ export function ResultTable({ result }: ResultTableProps) {
                 Your trip straddles the 1 January 2027 rate change.
               </strong>{" "}
               <br />
-              Days before 2027 will be charged at current rates; days from 1 Jan
-              2027 will be charged at the new rates. The breakdown is shown
-              separately in the results.
+              Duration of stay up to 31 December 2026 will be charged at current rates, and stay duration from 1 January 2027 will be charged at the new rates.
             </span>
           </CardContent>
         </Card>

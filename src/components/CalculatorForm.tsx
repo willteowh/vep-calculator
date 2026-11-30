@@ -136,13 +136,13 @@ export function CalculatorForm({
                     {
                       value: "yes",
                       label: isBrowserYear2027
-                        ? "Yes (OBU installed)"
+                        ? "Yes"
                         : "Yes (IU / OBU installed)",
                     },
                     {
                       value: "no",
                       label: isBrowserYear2027
-                        ? "No (no OBU)"
+                        ? "No"
                         : "No (no IU / OBU)",
                     },
                   ]}
