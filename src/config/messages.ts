@@ -7,7 +7,7 @@ export const ERROR_MESSAGES = {
 
 export const UI_LABELS = {
   VEHICLE_CATEGORY: "Vehicle category",
-  HAS_IU: "In-Vehicle Unit / OBU installed?",
+  HAS_IU: "On-Board Unit installed?",
   ENTRY_DATETIME: "Entry date & time",
   DEPART_DATETIME: "Departure date & time",
   ENTRY_CHECKPOINT: "Entry checkpoint",
