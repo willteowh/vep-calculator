@@ -60,6 +60,7 @@ export const EXIT_CUTOFF_HOUR = 2; // 2 AM
 export const SCHOOL_HOLIDAY_ENTRY_HOUR = 12; // Noon
 
 // Time
+export const MIN_STAY_MINUTES = 1;
 export const MS_PER_DAY = 86_400_000;
 
 // Calculation Limits

@@ -37,7 +37,7 @@ const stay = fc
     entryCheckpoint: checkpoint,
     departCheckpoint: checkpoint,
     entryMin: fc.integer({ min: 0, max: MAX_ENTRY_OFFSET }),
-    stayMin: fc.integer({ min: 0, max: MAX_STAY_MINUTES }),
+    stayMin: fc.integer({ min: 1, max: MAX_STAY_MINUTES }),
   })
   .map(({ entryMin, stayMin, ...rest }): CalculateParams => {
     const entryDt = at(entryMin);
@@ -298,7 +298,7 @@ describe("calculate() invariants", () => {
 });
 
 describe("stay validation invariants", () => {
-  it("rejects exactly the stays that end before they start or exceed the maximum", () => {
+  it("rejects stays under one minute, before entry, or over the maximum", () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 0, max: MAX_ENTRY_OFFSET }),
@@ -310,7 +310,7 @@ describe("stay validation invariants", () => {
         (entryMin, stayMin, base) => {
           const entryDt = at(entryMin);
           const departureDt = new Date(entryDt.getTime() + stayMin * MINUTE);
-          const invalid = stayMin < 0 || stayMin > MAX_STAY_MINUTES;
+          const invalid = stayMin < 1 || stayMin > MAX_STAY_MINUTES;
           expect(getStayError(entryDt, departureDt) !== null).toBe(invalid);
           expect("error" in calculate({ ...base, entryDt, departureDt })).toBe(
             invalid,

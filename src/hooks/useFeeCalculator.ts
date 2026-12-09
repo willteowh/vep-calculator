@@ -39,8 +39,8 @@ export function useFeeCalculator() {
       const entryDt = new Date(sanitisedForm.entryDatetime);
       const departureDt = new Date(sanitisedForm.departDatetime);
 
-      if (departureDt < entryDt) {
-        setErrors({ _g: "Departure must be after entry date/time." });
+      if (departureDt <= entryDt) {
+        setErrors({ _g: "Departure must be on or after entry date/time." });
         return;
       }
 

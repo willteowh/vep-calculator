@@ -6,7 +6,7 @@ S04,"car, school-holiday weekday entry at 12:00 is waived",cars,yes,2026-06-15T1
 S05,"car, school-holiday weekday entry at 11:59 is charged",cars,yes,2026-06-15T11:59,2026-06-16T01:00,woodlands,woodlands,0.8,1,0,35,6.4,0,,,0,35.8,42.2,Mon 35; Tue free (exit < 02:00); toll 0.80 + RRC 6.40 => 42.20,,
 S06,"car, exit at 01:59 waives the departure day",cars,yes,2026-04-14T18:00,2026-04-15T01:59,woodlands,woodlands,0.8,0,0,0,6.4,0,,,0,0.8,7.2,"Tue free (entry >= 17:00), Wed free (exit < 02:00) => 7.20",,
 S07,"car, exit at 02:00 charges the departure day",cars,yes,2026-04-14T18:00,2026-04-15T02:00,woodlands,woodlands,0.8,1,0,35,6.4,0,,,0,35.8,42.2,Tue free; Wed 35 (exit not before 02:00); toll 0.80 + RRC 6.40 => 42.20,,
-S08,"car, same-minute stay on a weekday",cars,yes,2026-04-14T10:00,2026-04-14T10:00,woodlands,woodlands,0.8,1,0,35,6.4,0,,,0,35.8,42.2,1 x 35 + 0.80 + 6.40 => 42.20,,
+S08,"car, one-minute stay on a weekday",cars,yes,2026-04-14T10:00,2026-04-14T10:01,woodlands,woodlands,0.8,1,0,35,6.4,0,,,0,35.8,42.2,1 x 35 + 0.80 + 6.40 => 42.20,,
 S09,"car, two weekdays from 2027",cars,yes,2027-01-04T10:00,2027-01-05T18:00,woodlands,woodlands,0.8,0,2,100,6.4,0,,,0,100.8,107.2,2 x 50 = 100; toll 0.80; RRC 6.40 => 107.20,,
 S10,"car, 2027 has no evening-entry or early-exit waiver",cars,yes,2027-01-05T17:00,2027-01-06T01:30,woodlands,woodlands,0.8,0,2,100,6.4,0,,,0,100.8,107.2,No waivers from 2027: 2 x 50 + 0.80 + 6.40 => 107.20,,
 S11,"car, Tuas both ways over a weekend",cars,yes,2027-01-02T10:00,2027-01-03T20:00,tuas,tuas,4.2,0,0,0,6.4,0,,,0,4.2,10.6,Weekend free; toll 2.10 + 2.10 = 4.20; RRC 6.40 => 10.60,,

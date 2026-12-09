@@ -5,7 +5,7 @@ import { Box, Button, Card, CardContent, Grid, Stack } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import dayjs, { Dayjs } from "dayjs";
 import { useEffect, useState } from "react";
-import { CALCULATOR_MAX_EXIT_DATE } from "@/config/constants";
+import { CALCULATOR_MAX_EXIT_DATE, MIN_STAY_MINUTES } from "@/config/constants";
 import { resultStyles } from "@/utils/resultStyles";
 import { CalculatorDateTimeField } from "./CalculatorDateTimeField";
 import { CalculatorSelectField } from "./CalculatorSelectField";
@@ -44,11 +44,24 @@ export function CalculatorForm({
 
   const minEntryDayjs = dayjs().subtract(14, "days");
   const maxExitDayjs = dayjs(CALCULATOR_MAX_EXIT_DATE);
+  const maxEntryDayjs = maxExitDayjs.subtract(MIN_STAY_MINUTES, "minutes");
   const isBrowserYear2027 = new Date().getFullYear() === 2027;
 
-  const clampToAllowedRange = (value: Dayjs): Dayjs => {
+  const clampToAllowedRange = (
+    value: Dayjs,
+    field: "entryDatetime" | "departDatetime",
+  ): Dayjs => {
     if (value.isBefore(minEntryDayjs)) return minEntryDayjs;
-    if (value.isAfter(maxExitDayjs)) return maxExitDayjs;
+    const maxDateTime =
+      field === "entryDatetime" ? maxEntryDayjs : maxExitDayjs;
+    if (value.isAfter(maxDateTime)) return maxDateTime;
+    if (
+      field === "departDatetime" &&
+      form.entryDatetime &&
+      value.isBefore(dayjs(form.entryDatetime).add(MIN_STAY_MINUTES, "minutes"))
+    ) {
+      return dayjs(form.entryDatetime).add(MIN_STAY_MINUTES, "minutes");
+    }
     return value;
   };
 
@@ -60,7 +73,7 @@ export function CalculatorForm({
       return null;
     }
 
-    const clamped = clampToAllowedRange(rawValue);
+    const clamped = clampToAllowedRange(rawValue, field);
     const isoString = clamped.format("YYYY-MM-DDTHH:mm");
     onFieldChange(field, isoString);
     return isoString;
@@ -70,8 +83,16 @@ export function CalculatorForm({
     !!form.vehicleCategory && form.vehicleCategory !== "taxis";
   const handleEntryChange = (value: Dayjs | null) => {
     const isoString = normaliseAndApplyDateTime("entryDatetime", value);
-    if (isoString && form.departDatetime && form.departDatetime < isoString) {
-      onFieldChange("departDatetime", isoString);
+    if (!isoString) return;
+    const earliestDeparture = dayjs(isoString).add(MIN_STAY_MINUTES, "minutes");
+    if (
+      form.departDatetime &&
+      dayjs(form.departDatetime).isBefore(earliestDeparture)
+    ) {
+      onFieldChange(
+        "departDatetime",
+        earliestDeparture.format("YYYY-MM-DDTHH:mm"),
+      );
     }
   };
 
@@ -92,7 +113,7 @@ export function CalculatorForm({
   const openDepartDateTimePicker = () => {
     if (!form.departDatetime) {
       const seedDepartValue = form.entryDatetime
-        ? dayjs(form.entryDatetime)
+        ? dayjs(form.entryDatetime).add(MIN_STAY_MINUTES, "minutes")
         : dayjs();
       normaliseAndApplyDateTime("departDatetime", seedDepartValue);
     }
@@ -156,7 +177,7 @@ export function CalculatorForm({
               resetVersion={resetVersion}
               open={entryPickerOpen}
               minDateTime={minEntryDayjs}
-              maxDateTime={maxExitDayjs}
+              maxDateTime={maxEntryDayjs}
               onChange={handleEntryChange}
               onOpen={openEntryDateTimePicker}
               onClose={() => setEntryPickerOpen(false)}
@@ -172,8 +193,10 @@ export function CalculatorForm({
               open={departPickerOpen}
               minDateTime={
                 form.entryDatetime
-                  ? dayjs(form.entryDatetime).isAfter(minEntryDayjs)
-                    ? dayjs(form.entryDatetime)
+                  ? dayjs(form.entryDatetime)
+                      .add(MIN_STAY_MINUTES, "minutes")
+                      .isAfter(minEntryDayjs)
+                    ? dayjs(form.entryDatetime).add(MIN_STAY_MINUTES, "minutes")
                     : minEntryDayjs
                   : minEntryDayjs
               }

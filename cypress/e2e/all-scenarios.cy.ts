@@ -9,7 +9,7 @@ runFareScenario("S04", "car, school-holiday weekday entry at 12:00 is waived");
 runFareScenario("S05", "car, school-holiday weekday entry at 11:59 is charged");
 runFareScenario("S06", "car, exit at 01:59 waives the departure day");
 runFareScenario("S07", "car, exit at 02:00 charges the departure day");
-runFareScenario("S08", "car, same-minute stay on a weekday");
+runFareScenario("S08", "car, one-minute stay on a weekday");
 runFareScenario("S09", "car, two weekdays from 2027");
 runFareScenario("S10", "car, 2027 has no evening-entry or early-exit waiver");
 runFareScenario("S11", "car, Tuas both ways over a weekend");

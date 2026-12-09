@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { TEST_CASES } from "@/config/testCases";
+import { ERROR_MESSAGES } from "@/config/messages";
 import {
   calculate,
   countErpDays,
@@ -47,7 +48,7 @@ describe("taxi PSVP exit boundary", () => {
     hasIU: "yes",
     entryCheckpoint: "woodlands",
     departCheckpoint: "woodlands",
-    entryDt: new Date("2026-12-31T23:59"),
+    entryDt: new Date("2026-12-31T23:58"),
   } as const;
 
   it("does not charge before 2027-01-01 00:00 and charges at the boundary", () => {
@@ -194,9 +195,5 @@ describe("maximum stay boundary", () => {
 
   it("rejects 90 days and one minute", () => {
     expect(getStayError(entry, new Date("2026-04-01T00:01"))).not.toBeNull();
-  });
-
-  it("allows departure in the same minute as entry", () => {
-    expect(getStayError(entry, entry)).toBeNull();
   });
 });
