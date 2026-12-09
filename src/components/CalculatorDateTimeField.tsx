@@ -1,8 +1,12 @@
-import { Typography } from "@mui/material";
+import { Typography, useMediaQuery } from "@mui/material";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import type { Dayjs } from "dayjs";
 
 import { asteriskStyle, inputStyle, labelStyle } from "./calculatorFormStyles";
+import {
+  DESKTOP_PICKER_MEDIA_QUERY,
+  timeViewRenderersWithHat,
+} from "./DateTimePickerTimeView";
 
 const PLACEHOLDER_LOCALE_TEXT = {
   fieldDayPlaceholder: () => "DD",
@@ -39,6 +43,11 @@ export function CalculatorDateTimeField({
   onOpen,
   onClose,
 }: CalculatorDateTimeFieldProps) {
+  // Same check MUI uses to choose the desktop popper over the touch dialog.
+  const isDesktopPicker = useMediaQuery(DESKTOP_PICKER_MEDIA_QUERY, {
+    defaultMatches: true,
+  });
+
   return (
     <>
       <Typography component="label" sx={labelStyle}>
@@ -59,6 +68,8 @@ export function CalculatorDateTimeField({
         maxDateTime={maxDateTime}
         timeSteps={{ minutes: 1 }}
         ampm={false}
+        desktopModeMediaQuery={DESKTOP_PICKER_MEDIA_QUERY}
+        viewRenderers={isDesktopPicker ? timeViewRenderersWithHat : undefined}
         reduceAnimations
         localeText={PLACEHOLDER_LOCALE_TEXT}
         slotProps={{
