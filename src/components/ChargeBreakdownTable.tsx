@@ -40,6 +40,8 @@ export function ChargeBreakdownTable({
       result.hasIU === "yes" &&
       departureDt < new Date("2027-01-01T00:00:00"));
 
+  const showVEPRow = ["cars", "motorcycles"].includes(result.vehicleCategory);
+
   return (
     <>
       <Typography variant="h6" sx={{ fontWeight: 700, mt: 2 }}>
@@ -71,18 +73,19 @@ export function ChargeBreakdownTable({
               </TableCell>
             </TableRow>
 
-            <TableRow sx={resultStyles.itemRow}>
-              <TableCell
-                sx={{ ...resultStyles.tableCell, ...resultStyles.itemCell }}
-              >
-                <Box
-                  sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
+            {showVEPRow && (
+              <TableRow sx={resultStyles.itemRow}>
+                <TableCell
+                  sx={{ ...resultStyles.tableCell, ...resultStyles.itemCell }}
                 >
-                  <Typography component="span" sx={resultStyles.subTextCell}>
-                    VEP Charges
-                  </Typography>
-                  {/* hide VEP breakdown  */}
-                  {/* {result.vepFees !== 0 && (
+                  <Box
+                    sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}
+                  >
+                    <Typography component="span" sx={resultStyles.subTextCell}>
+                      VEP Charges
+                    </Typography>
+                    {/* hide VEP breakdown  */}
+                    {/* {result.vepFees !== 0 && (
                     <>
                       {result.preDays > 0 && "vepPerDay" in result.rPre && (
                         <Typography
@@ -105,14 +108,15 @@ export function ChargeBreakdownTable({
                       )}
                     </>
                   )} */}
-                </Box>
-              </TableCell>
-              <TableCell
-                sx={{ ...resultStyles.tableCell, ...resultStyles.amountCell }}
-              >
-                <span data-testid="charge-vep">{fmt(result.vepFees)}</span>
-              </TableCell>
-            </TableRow>
+                  </Box>
+                </TableCell>
+                <TableCell
+                  sx={{ ...resultStyles.tableCell, ...resultStyles.amountCell }}
+                >
+                  <span data-testid="charge-vep">{fmt(result.vepFees)}</span>
+                </TableCell>
+              </TableRow>
+            )}
 
             {/* hide subtotal row */}
             {/* <TableRow sx={resultStyles.totalRow}>

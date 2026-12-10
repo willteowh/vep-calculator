@@ -9,7 +9,6 @@ import {
   RRC,
   PSVP_TAXI_POST_2027_EXIT_FEE,
   MAX_STAY_DAYS,
-  MIN_STAY_MINUTES,
   MS_PER_DAY,
   VEHICLE_TYPES,
 } from "@/config/constants";

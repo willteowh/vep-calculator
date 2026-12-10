@@ -25,11 +25,11 @@ export function CalculatorTab({ calculator }: { calculator: FeeCalculator }) {
           Calculate Fees and Charges for Foreign Vehicles in Singapore
         </Typography>
         <Typography sx={introParagraphStyle}>
-          You can check your entry and exit toll charges, VEP fees and
-          Reciprocal Road Charge to prepare for your next visit to Singapore.
-          The values from the calculator are indicative. The actual fees and
-          charges may be different depending on any changes that are determined
-          by the authorities.
+          You can check the entry and exit toll charges, and other applicable
+          charges for your vehicle to help you prepare for your next visit to
+          Singapore. The values from the calculator are indicative only. Actual
+          fees and charges may be different depending on any changes that are
+          determined by the authorities.
         </Typography>
         <Typography sx={introParagraphStyle}>
           As announced on 6 February 2026, the revised daily VEP fee, cessation
