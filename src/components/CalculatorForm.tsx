@@ -1,4 +1,3 @@
-import { INCLUDE_TESTS } from "@/config/features";
 import { UI_LABELS } from "@/config/messages";
 import type { FormState, FormErrors } from "@/types/form";
 import { Box, Button, Card, CardContent, Grid, Stack } from "@mui/material";
@@ -12,7 +11,6 @@ import { CalculatorSelectField } from "./CalculatorSelectField";
 import {
   tertiaryButtonStyle,
   primaryButtonStyle,
-  quickFillButtonStyle,
 } from "./calculatorFormStyles";
 
 interface CalculatorFormProps {
@@ -21,7 +19,6 @@ interface CalculatorFormProps {
   resetVersion: number;
   onFieldChange: (field: keyof FormState, value: string) => void;
   onCalculate: () => void;
-  onQuickFill: () => void;
   onReset: () => void;
 }
 
@@ -31,7 +28,6 @@ export function CalculatorForm({
   resetVersion,
   onFieldChange,
   onCalculate,
-  onQuickFill,
   onReset,
 }: CalculatorFormProps) {
   const [entryPickerOpen, setEntryPickerOpen] = useState(false);
@@ -268,23 +264,6 @@ export function CalculatorForm({
                   {UI_LABELS.CALCULATE}
                 </Button>
               </Stack>
-
-              {/* Quick Fill floated to the right */}
-              {INCLUDE_TESTS && (
-                <Box sx={{ position: "absolute", right: 0 }}>
-                  <Button
-                    data-testid="quick-fill-button"
-                    variant="outlined"
-                    color="info"
-                    onClick={onQuickFill}
-                    sx={quickFillButtonStyle}
-                    aria-label="Quick Fill"
-                    title="Quick Fill"
-                  >
-                    ⚡
-                  </Button>
-                </Box>
-              )}
             </Box>
           </Grid>
         </Grid>

@@ -12,10 +12,8 @@ import {
   TOLLS,
   VEHICLE_TYPES,
 } from "@/config/constants";
-import { TEST_CASES } from "@/config/testCases";
 import { parseCsvRecords } from "./csv";
 import { dateKey } from "./dateUtils";
-import { buildTestCasesCsv } from "./testCaseCsv";
 
 const read = (file: string) =>
   readFileSync(resolve(process.cwd(), file), "utf8");
@@ -93,21 +91,6 @@ describe("published rates sheet (docs/fare-scenarios/published-rates.csv)", () =
 
   it("covers every rate in the app", () => {
     expect(rows).toHaveLength(fromConstants.size);
-  });
-});
-
-describe("test-case data", () => {
-  it("has unique, consecutive ids", () => {
-    expect(TEST_CASES.map((tc) => tc.id)).toEqual(
-      TEST_CASES.map((_, index) => index + 1),
-    );
-  });
-
-  it("matches the downloadable public CSV (no drift)", () => {
-    const normalise = (text: string) => text.replace(/\r\n/g, "\n").trim();
-    expect(normalise(read("public/vep-test-cases-comprehensive.csv"))).toBe(
-      normalise(buildTestCasesCsv(TEST_CASES)),
-    );
   });
 });
 

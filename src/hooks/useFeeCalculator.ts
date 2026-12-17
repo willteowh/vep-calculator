@@ -1,11 +1,9 @@
 import { useState } from "react";
 
 import { useCalculatorForm } from "@/hooks/useCalculatorForm";
-import type { FormState } from "@/types/form";
 import { isHasIU, isVehicleCategory } from "@/types/vep";
 import { calculate, type CalculationOutput } from "@/utils/calculations";
 import { sanitiseForm } from "@/utils/formRules";
-import { generateQuickFillForm } from "@/utils/quickFill";
 
 const CALCULATE_DELAY_MS = 500;
 
@@ -57,22 +55,13 @@ export function useFeeCalculator() {
     }, CALCULATE_DELAY_MS);
   }
 
-  function quickFill() {
-    const randomForm = generateQuickFillForm();
-    (Object.keys(randomForm) as (keyof FormState)[]).forEach((key) => {
-      set(key, randomForm[key]);
-    });
-    setErrors({});
-    setResult(null);
-  }
-
   function clear() {
     reset();
     setResetVersion((prev) => prev + 1);
     setResult(null);
   }
 
-  return { form, errors, result, resetVersion, set, submit, quickFill, clear };
+  return { form, errors, result, resetVersion, set, submit, clear };
 }
 
 export type FeeCalculator = ReturnType<typeof useFeeCalculator>;

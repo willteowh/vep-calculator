@@ -60,10 +60,4 @@ describe("Fee Calculator tab", () => {
     cy.selectOption("vehicle-category", "taxis");
     cy.get('[data-testid="has-iu"]').should("not.exist");
   });
-
-  it("fills the form with Quick Fill and calculates", () => {
-    cy.get('[data-testid="quick-fill-button"]').click();
-    cy.get('[data-testid="calculate-button"]').click();
-    cy.get('[data-testid="grand-total"]', { timeout: 5000 }).should("exist");
-  });
 });

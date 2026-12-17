@@ -17,8 +17,7 @@ const NEWS_RELEASE_URL =
   "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/2/news-releases/updates-foreign-registered-vehicles-entering-singapore.html";
 
 export function CalculatorTab({ calculator }: { calculator: FeeCalculator }) {
-  const { form, errors, result, resetVersion, set, submit, quickFill, clear } =
-    calculator;
+  const { form, errors, result, resetVersion, set, submit, clear } = calculator;
 
   return (
     <Box>
@@ -74,7 +73,6 @@ export function CalculatorTab({ calculator }: { calculator: FeeCalculator }) {
           resetVersion={resetVersion}
           onFieldChange={set}
           onCalculate={submit}
-          onQuickFill={quickFill}
           onReset={clear}
         />
 

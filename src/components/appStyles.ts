@@ -6,28 +6,6 @@ export const wrapSx = {
   padding: 2,
 };
 
-export const tabsSx = {
-  display: "flex",
-  borderBottom: "2px solid",
-  borderColor: "secondary.main",
-  marginBottom: 2,
-};
-
-export const tabSx = (active: boolean) => ({
-  padding: "9px 22px",
-  cursor: "pointer",
-  fontWeight: 700,
-  backgroundColor: active ? "secondary.main" : "action.hover",
-  color: active ? "secondary.contrastText" : "text.secondary",
-  borderTop: "1px solid",
-  borderLeft: "1px solid",
-  borderRight: "1px solid",
-  borderColor: active ? "secondary.main" : "divider",
-  borderBottom: "none",
-  borderRadius: "4px 4px 0 0",
-  marginRight: "4px",
-});
-
 export const infoBannerSx = {
   backgroundColor: "warning.light",
   border: "1px solid",

@@ -44,17 +44,6 @@ export const primaryButtonStyle = {
   px: "20px;",
 } as const;
 
-export const quickFillButtonStyle = {
-  minWidth: 40,
-  width: 40,
-  height: 40,
-  borderRadius: 999,
-  p: 0,
-  fontSize: 18,
-  fontWeight: 700,
-  lineHeight: 1,
-} as const;
-
 export const labelStyle = {
   display: "block",
   mb: 0.75,
