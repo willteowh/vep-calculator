@@ -26,12 +26,14 @@ export function CalculatorTab({ calculator }: { calculator: FeeCalculator }) {
           Calculate Fees and Charges for Foreign Vehicles in Singapore
         </Typography>
         <Typography sx={introParagraphStyle}>
-          Use the calculator to estiamte your vehicle's entry and exit tolls and
+          Use the calculator to estimate your vehicle's entry and exit tolls and
           other applicable charges before your next visit to Singapore.
         </Typography>
         <Typography sx={introParagraphStyle}>
-          Note: The calculator provides an estiamte. Actual fees and charges may
-          vary depending on changes made by the relevant authorities.
+          <em>
+            Note: The calculator provides an estimate. Actual fees and charges
+            may vary depending on changes made by the relevant authorities.
+          </em>
         </Typography>
         <Box>
           <Typography sx={{ ...introParagraphStyle, mb: 0 }}>

@@ -205,7 +205,7 @@ export function ResultTable({ result }: ResultTableProps) {
             <br />
             Please be advised that the information derived from this computation
             table is a rough indication on the payable fees/charges amount. It
-            is subjected to change as may be required or determined by the
+            is subject to change as may be required or determined by the
             authority.
             <br />
             <br />
@@ -238,7 +238,7 @@ export function ResultTable({ result }: ResultTableProps) {
             <br />
             <Link
               sx={linkStyle}
-              href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/entering_and_exiting_singapore/buses--taxis-and-goods-vehicle-registered-in-asean-countries.html"
+              href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/entering_and_exiting_singapore/buses--taxis-and-goods-vehicles-registered-in-asean-countries.html"
               target="_blank"
             >
               Buses, Taxis and Good Vehicles not Registered in ASEAN Countries
