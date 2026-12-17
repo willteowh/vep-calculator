@@ -4,18 +4,7 @@ import path from "path";
 
 export default defineConfig({
   base: "./",
-  plugins: [
-    react(),
-    {
-      name: "remove-crossorigin",
-      transformIndexHtml(html) {
-        return html.replace(
-          /\s+crossorigin(?:=(?:"[^"]*"|'[^']*'|[^\s>]+))?/g,
-          "",
-        );
-      },
-    },
-  ],
+  plugins: [react()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
