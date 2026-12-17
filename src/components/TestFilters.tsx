@@ -1,4 +1,11 @@
-import { Box, Button, FormControl, MenuItem, Select } from "@mui/material";
+import {
+  Box,
+  Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Select,
+} from "@mui/material";
 
 import { buttonSx } from "@/components/appStyles";
 import type { TestRunner } from "@/hooks/useTestRunner";
@@ -61,14 +68,14 @@ export function TestFilters({ runner }: { runner: TestRunner }) {
         </Button>
       ))}
 
-      <label style={{ marginLeft: "auto", fontSize: 13, fontWeight: 600 }}>
-        Sort by:
-      </label>
-      <FormControl size="small" sx={{ minWidth: 150 }}>
+      <FormControl size="small" sx={{ minWidth: 150, ml: "auto" }}>
+        <InputLabel id="test-sort-label">Sort by</InputLabel>
         <Select
+          labelId="test-sort-label"
+          id="test-sort"
+          label="Sort by"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as SortBy)}
-          aria-label="Sort test cases"
         >
           <MenuItem value="id">Test ID</MenuItem>
           <MenuItem value="status">Status</MenuItem>
