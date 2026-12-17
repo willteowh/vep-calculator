@@ -60,7 +60,6 @@ export function ResultTable({ result }: ResultTableProps) {
   }
   const holidayTitlesText = Array.from(holidayTitles).join(", ");
   const straddlesBoundary = entryDt < CUTOFF_2027 && departureDt >= CUTOFF_2027;
-  const isBrowserYear2027 = new Date().getFullYear() >= 2027;
 
   return (
     <Box data-testid="result-table" sx={resultStyles.wrapper}>
@@ -197,117 +196,53 @@ export function ResultTable({ result }: ResultTableProps) {
       <Card data-testid="disclaimer" sx={resultStyles.disclaimerCard}>
         <CardContent>
           <Typography component="p" sx={resultStyles.disclaimerContent}>
-            Please note that the above charges shown in the table do not include
-            any fines or outstanding charges your vehicle might have incurred in
-            its past/current visit to Singapore, and do not take into
-            consideration the 10 VEP-fee free days (applicable for
-            foreign-registered cars and motorcycles). Click{" "}
+            <strong style={{ textDecoration: "underline" }}>
+              Important Information
+            </strong>
+            <br />
+            <br />
+            <strong>Estimated Charges</strong>
+            <br />
+            Please be advised that the information derived from this computation
+            table is a rough indication on the payable fees/charges amount. It
+            is subjected to change as may be required or determined by the
+            authority.
+            <br />
+            <br />
+            <strong>Disclaimer of Liability</strong>
+            <br />
+            With respect to information available from this site, neither the
+            Land Transport Authority nor any of their employees assumes any
+            legal liability or responsibility for the accuracy, completeness, or
+            usefulness of any information. Please note that the information in
+            this computation table should not be taken against the
+            provider/authority.
+            <br />
+            <br />
+            For more information, please click on the following links: <br />
             <Link
               sx={linkStyle}
               href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/entering_and_exiting_singapore/cars-and-motorcycles-registered-in-malaysia.html"
               target="_blank"
             >
-              here
+              Cars and Motorcycles Registered in Malaysia
             </Link>{" "}
-            to enquire VEP-fee free days.
             <br />
-            <br />
-            <strong>Disclaimers</strong>
-            <br />• Please be advised that the information derived from this
-            computation table is a rough indication on the payable fees/charges
-            amount. It is subjected to change as may be required or determined
-            by the authority. <br />
-            <br />
-            • DISCLAIMER OF LIABILITY: With respect to information available
-            from this site, neither the Land Transport Authority nor any of
-            their employees assumes any legal liability or responsibility for
-            the accuracy, completeness, or usefulness of any information. Please
-            note that the information in this computation table should not be
-            taken against the provider/authority. <br />
-            <br />• From 15 February 2017, all foreign-registered cars will have
-            to pay a Reciprocal Road Charge (RRC) on a per-entry basis when they
-            enter Singapore via Tuas and Woodlands checkpoints. The RRC will be
-            collected together with the Vehicle Entry Permit (VEP), toll charges
-            and fixed Electronic Road Pricing (ERP) fees upon departure at Tuas
-            or Woodlands Checkpoint. <br />
-            {!isBrowserYear2027 && (
-              <>
-                <br />• For all foreign-registered cars, you will automatically
-                be on the fixed ERP fee scheme if no In-vehicle Unit (IU) is
-                installed in your vehicle. An ERP fee of S$5 daily is payable if
-                you use ERP-priced roads during the ERP operating hours. <br />
-                <br />• For vehicles with IUs, please note that separate ERP
-                charges will apply. Click{" "}
-                <Link
-                  sx={linkStyle}
-                  href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/ERP.html"
-                  target="_blank"
-                >
-                  here
-                </Link>{" "}
-                to enquire ERP rates*. <br />
-              </>
-            )}
-            <br />• From 1 January 2027, the revised VEP fees for
-            foreign-registered cars and motorcycles will apply on weekdays
-            (excluding Singapore public holidays). A flat-rate ERP fee will also
-            apply on ERP operational days for all foreign-registered vehicles,
-            except taxis, without On-Board Units (OBUs). Charges will be
-            automatically deducetd from the Autopass's stored value when exiting
-            Singapore. Visit the LTA OneMotoring website or refer to the news
-            release for more information. Please click here to learn more about
-            ERP and applicable charges. <br />
-            <br />• From 1 January 2027, the ASEAN Public Service Vhicle Permit
-            (PSVP) fee for Malaysia-registerd taxis entering Singapore will be
-            increased to S$15 per trip, up from the current S$2 per month. Visit
-            the LTA OneMotoring website or refer to the news release for more
-            informaton. <br />
-            <br />
-            • All terms and conditions outlined in the application for the
-            International Circulation Permit (ICP), Visitor's Permit (VP), ASEAN
-            Goods Vehicle Permit (GVP) and ASEAN Public Service Vehicle Permit
-            (PSVP) remains in force for other foreign-registered vehicles into
-            Singapore, other than Vehicle Entry Permit (VEP) for
-            foreign-registered cars and motorcycles. <br />
-            <br />
-            • Please note that the charges shown in this table do not include
-            any fines or outstanding charges your vehicle might have incurred in
-            its past/current visit to Singapore. <br />
-            <br />
-            • Foreign-registered vehicles detected at Woodlands or Tuas
-            Checkpoint without valid LTA's VEP/GVP/PSVP approval email, Autopass
-            card, insurance and road tax or are in violation of Singapore
-            regulations will be turned back from Singapore. If the vehicle is
-            found within Singapore, it would be subject to enforcement action
-            including vehicle seizure.
-            <br />
-            <br />• Should you require any information on keeping or using a
-            vehicle in Singapore, please log on to our{" "}
             <Link
               sx={linkStyle}
-              href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/entering_and_exiting_singapore.html"
+              href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/entering_and_exiting_singapore/foreign-vehicles-not-registered-in-malaysia.html"
               target="_blank"
             >
-              website
+              Foreign Passengers Cars and Motorcycles not Registered in Malaysia
             </Link>{" "}
-            or call our hotlines at (02)-62255582 (from Malaysia) or at
-            1800-2255-582 (for calls made in Singapore). <br />
-            {!isBrowserYear2027 && (
-              <>
-                <br />* These rates are applicable to foreign-registered cars
-                installed with IUs, otherwise, a flat rate of S$5 per day is
-                payable irrespective of the number of gantries passed through on
-                that day by the foreign-registered car. Please click{" "}
-                <Link
-                  sx={linkStyle}
-                  href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/ERP.html"
-                  target="_blank"
-                >
-                  here
-                </Link>{" "}
-                to learn more about ERP and applicable charges.
-              </>
-            )}
+            <br />
+            <Link
+              sx={linkStyle}
+              href="https://www.onemotoring.lta.gov.sg/content/onemotoring/home/driving/entering_and_exiting_singapore/buses--taxis-and-goods-vehicle-registered-in-asean-countries.html"
+              target="_blank"
+            >
+              Buses, Taxis and Good Vehicles not Registered in ASEAN Countries
+            </Link>{" "}
           </Typography>
         </CardContent>
       </Card>

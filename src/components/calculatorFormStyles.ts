@@ -70,6 +70,21 @@ export const introParagraphStyle = {
   fontSizeL: 18,
 } as const;
 
+export const changeListStyle = {
+  listStyleType: "disc",
+  pl: 3,
+  mt: 0,
+  mb: 0,
+} as const;
+
+export const changeListItemStyle = {
+  display: "list-item",
+  px: 0,
+  py: 0,
+  fontSize: 16,
+  lineHeight: 1.5,
+} as const;
+
 export const linkStyle = {
   color: "primary.main",
   textDecoration: "underline",

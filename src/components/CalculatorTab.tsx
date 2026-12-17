@@ -1,8 +1,10 @@
-import { Box, Link, Typography } from "@mui/material";
+import { Box, Link, List, ListItem, Typography } from "@mui/material";
 
 import { CalculatorForm } from "@/components/CalculatorForm";
 import { ResultTable } from "@/components/ResultTable";
 import {
+  changeListItemStyle,
+  changeListStyle,
   formCardStyle,
   introParagraphStyle,
   linkStyle,
@@ -25,24 +27,43 @@ export function CalculatorTab({ calculator }: { calculator: FeeCalculator }) {
           Calculate Fees and Charges for Foreign Vehicles in Singapore
         </Typography>
         <Typography sx={introParagraphStyle}>
-          You can check the entry and exit toll charges, and other applicable
-          charges for your vehicle to help you prepare for your next visit to
-          Singapore. The values from the calculator are indicative only. Actual
-          fees and charges may be different depending on any changes that are
-          determined by the authorities.
+          Use the calculator to estiamte your vehicle's entry and exit tolls and
+          other applicable charges before your next visit to Singapore.
         </Typography>
         <Typography sx={introParagraphStyle}>
-          As announced on 6 February 2026, the revised daily VEP fee, cessation
-          of free VEP days and hours for cars and motorcycles and daily
-          flat-rate ERP fee on ERP operational days for foreign-registered
-          vehicles without OBUs, will apply from 1 January 2027.&nbsp;
+          Note: The calculator provides an estiamte. Actual fees and charges may
+          vary depending on changes made by the relevant authorities.
         </Typography>
+        <Box>
+          <Typography sx={{ ...introParagraphStyle, mb: 0 }}>
+            <b>Changes to VEP and ERP fees from 1 January 2027</b>
+            <br />
+            As announced on 6 February 2026, the following changes will take
+            effect from 1 January 2027:
+          </Typography>
+          <List sx={changeListStyle}>
+            <ListItem sx={changeListItemStyle}>Revised daily VEP fee</ListItem>
+            <ListItem sx={changeListItemStyle}>
+              Removal of VEP-free days and hours for cars and motorcycles
+            </ListItem>
+            <ListItem sx={changeListItemStyle}>
+              Daily flat-rate Electronic Road Pricing (ERP) fee on ERP
+              operational days for foreign-registered vehicles without an
+              On-Board Unit (OBU)
+            </ListItem>
+          </List>
+        </Box>
         <Typography sx={introParagraphStyle}>
-          Refer to the&nbsp;
+          Read the&nbsp;
           <Link sx={linkStyle} href={NEWS_RELEASE_URL} target="_blank">
             news release
           </Link>
-          &nbsp;and LTA OneMotoring website for more information.
+          &nbsp;and refer to the relevant OneMotoring pages for more
+          information.
+        </Typography>
+
+        <Typography sx={introParagraphStyle}>
+          <b>Calculate your fees and charges</b>
         </Typography>
       </Box>
 
